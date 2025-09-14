@@ -1,0 +1,59 @@
+[project]
+name = "0xR35O1U7_Py"
+version = "0.1.0"
+description = "0xR35O1U7_Py - CustomTkinter UI template"
+authors = [
+    {name = "Cigi", email = "dev@example.com"},
+]
+dependencies = ["customtkinter>=5.2.2", "pillow>=11.3.0", "platformdirs>=4.4.0"]
+requires-python = ">=3.10,<3.14"
+readme = "README.md"
+license = {text = "MIT"}
+
+[dependency-groups]
+dev = [
+    "watchfiles>=1.1.0",
+    "ruff>=0.13.0",
+    "mypy>=1.18.1",
+    "pytest>=8.3.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF", "SIM", "PL"]
+ignore = []
+per-file-ignores = {"src/ui/navbar.py" = ["PLR0915"]}
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+warn_unused_configs = true
+warn_return_any = true
+warn_unused_ignores = true
+explicit_package_bases = true
+mypy_path = ["src"]
+exclude = [
+    "^\\.venv/",
+]
+
+[[tool.mypy.overrides]]
+module = ["customtkinter.*", "PIL.*"]
+ignore_missing_imports = true
+
+
+[tool.pdm.scripts]
+dev = { shell = "python src/dev_runner.py" }
+start = { shell = "python -m app", env = { PYTHONPATH = "src" } }
+lint = { shell = "ruff check src" }
+typecheck = { shell = "mypy src" }
+
+[tool.pdm.build]
+includes = [
+  "src/app/assets/**/*",
+]
+[project.gui-scripts]
+"0xr35o1u7" = "app.main:main"
+

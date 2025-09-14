@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Environments
+.venv/
+.pdm-python
+
+# Tool caches
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+
+# Build/packaging
+build/
+dist/
+*.egg-info/
+**/*.egg-info/
+
+# Project artifacts
+logs/
+.cursor/
+.dev/
